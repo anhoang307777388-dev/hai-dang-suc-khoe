@@ -154,7 +154,7 @@ img,svg{display:block;max-width:100%;}
 .hero{
   background:
     linear-gradient(90deg,rgba(242,248,255,.97) 0%,rgba(242,248,255,.9) 38%,rgba(242,248,255,.35) 68%,rgba(242,248,255,.05) 100%),
-    url('nen-condao_10.jpg') center 60%/cover no-repeat;
+    url('cd-05.jpg') 70% center/cover no-repeat;
 }
 .hero .hero-blob{border:6px solid rgba(255,255,255,.85);}
 .hero-blob-img{overflow:hidden;background:var(--blue-light);}
@@ -164,7 +164,7 @@ img,svg{display:block;max-width:100%;}
   .hero{
     background:
       linear-gradient(180deg,rgba(242,248,255,.96) 0%,rgba(242,248,255,.9) 52%,rgba(242,248,255,.3) 78%,rgba(242,248,255,.1) 100%),
-      url('nen-condao_10.jpg') 78% center/cover no-repeat;
+      url('cd-05.jpg') 75% center/cover no-repeat;
   }
   .hero-credit{display:none;}
 }
@@ -392,6 +392,86 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
   .amb-hero{padding:24px 18px;}
   .amb-hero .amb-wave{font-size:40px;}
 }
+
+
+/* Giữ lề hai bên cho nội dung các trang (.panel-body từng đè mất lề của .wrap) */
+.wrap.panel-body{padding-left:24px;padding-right:24px;}
+@media(max-width:760px){.wrap.panel-body{padding-left:16px;padding-right:16px;}}
+
+/* ---------- Ảnh Côn Đảo làm nền đầu các trang ---------- */
+.panel-hero{position:relative;background:linear-gradient(180deg,rgba(11,42,67,.86) 0%,rgba(11,42,67,.78) 100%),var(--hero-img,none) center 55%/cover no-repeat,var(--navy);}
+#panel-profile .panel-hero{--hero-img:url('cd-17.jpg');}
+#panel-care .panel-hero{--hero-img:url('cd-11.jpg');}
+#panel-library .panel-hero{--hero-img:url('cd-13.jpg');}
+#panel-chat .panel-hero{--hero-img:url('cd-08.jpg');}
+#panel-admin .panel-hero{--hero-img:url('cd-07.jpg');}
+#panel-medical .panel-hero{--hero-img:url('cd-07.jpg');}
+#panel-director .panel-hero{--hero-img:url('cd-14.jpg');}
+#panel-leader .panel-hero{--hero-img:url('cd-09.jpg');}
+
+/* ---------- Cảnh báo dịch bệnh (trang chủ, ai cũng xem) ---------- */
+.alerts-home{padding:26px 0 0;}
+.alerts-home h2{font-size:clamp(20px,2.6vw,26px);color:var(--navy);margin:0 0 12px;display:flex;align-items:center;gap:8px;}
+.alert-list{display:grid;gap:10px;}
+.alert-card{background:#fff;border:1px solid var(--line);border-left:5px solid #C98A00;border-radius:12px;padding:14px 16px;}
+.alert-card.khan_cap{border-left-color:#D92D20;}
+.alert-card.canh_bao{border-left-color:#E8703A;}
+.alert-card .a-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px;}
+.alert-card b{color:var(--navy);font-size:15px;}
+.alert-card p{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink);}
+.alert-card .a-prev{background:var(--blue-light);border-radius:8px;padding:8px 10px;margin-top:8px;}
+.alert-card .a-meta{font-size:11.5px;color:var(--ink-soft);margin-top:6px;}
+.lvl{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+.lvl.theo_doi{background:#FFF3D6;color:#7A5600;}
+.lvl.canh_bao{background:#FFE4D5;color:#A3410F;}
+.lvl.khan_cap{background:#FEE4E2;color:#B42318;}
+
+/* ---------- Bảng điều hành ---------- */
+.ld-note{font-size:12.5px;color:var(--ink-soft);margin:-6px 0 18px;}
+.ld-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px;}
+.ld-kpi .kpi-card small{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:4px;}
+.ld-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.sugg{display:grid;gap:10px;}
+.sugg-item{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);}
+.sugg-item .ic{font-size:18px;line-height:1.2;}
+.sugg-item b{display:block;color:var(--navy);font-size:14px;}
+.sugg-item span{font-size:13px;color:var(--ink-soft);line-height:1.55;}
+.sugg-tag{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;}
+.sugg-tag.high{background:#FEE4E2;color:#B42318;}.sugg-tag.medium{background:#FFF3D6;color:#7A5600;}.sugg-tag.info{background:var(--blue-light);color:var(--blue-dark);}
+.hbar{display:grid;grid-template-columns:130px 1fr 96px;gap:10px;align-items:center;font-size:13px;margin-bottom:9px;}
+.hbar .lb{color:var(--ink);}
+.hbar .track{height:12px;background:#EEF3F8;border-radius:4px;position:relative;}
+.hbar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:0 4px 4px 0;min-width:2px;}
+.hbar .val{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;}
+.hbar .val small{color:var(--ink-soft);}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.mini-stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;}
+.mini-stat b{display:block;font-size:22px;color:var(--navy);}
+.mini-stat span{font-size:11.5px;color:var(--ink-soft);line-height:1.35;display:block;}
+.vbars{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:6px;border-bottom:1px solid var(--line);}
+.vbars .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative;}
+.vbars .bar{width:70%;max-width:26px;background:var(--blue);border-radius:4px 4px 0 0;min-height:2px;}
+.vbars .col .tip{position:absolute;bottom:calc(100% + 4px);background:var(--navy);color:#fff;font-size:11px;padding:3px 7px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;}
+.vbars .col:hover .tip,.vbars .col:focus .tip{opacity:1;}
+.vbars .col:hover .bar{background:var(--blue-dark);}
+.vlabels{display:flex;gap:6px;margin-top:4px;}
+.vlabels span{flex:1;text-align:center;font-size:10px;color:var(--ink-soft);}
+.trend-title{font-size:13px;font-weight:700;color:var(--navy);margin:0 0 6px;}
+.news-item{padding:12px 0;border-bottom:1px solid var(--line);}
+.news-item:last-child{border-bottom:none;}
+.news-item a{color:var(--navy);font-weight:700;font-size:14px;text-decoration:none;}
+.news-item a:hover{text-decoration:underline;}
+.news-item .n-meta{font-size:11.5px;color:var(--ink-soft);margin:3px 0 6px;}
+.news-item .near{background:#FFE4D5;color:#A3410F;font-weight:800;font-size:10.5px;padding:2px 7px;border-radius:999px;margin-left:6px;}
+.news-item button{font-size:12px;padding:6px 12px;}
+.alert-admin-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);}
+.alert-admin-row:last-child{border-bottom:none;}
+.alert-admin-row .t{font-size:13.5px;}
+.alert-admin-row .t b{color:var(--navy);}
+.alert-admin-row .t small{display:block;color:var(--ink-soft);font-size:11.5px;margin-top:2px;}
+.ld-empty{font-size:13px;color:var(--ink-soft);padding:8px 0;}
+@media(max-width:900px){.ld-kpi{grid-template-columns:1fr 1fr;}.ld-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.hbar{grid-template-columns:92px 1fr 84px;font-size:12px;}.mini-stats{grid-template-columns:1fr 1fr 1fr;}.mini-stat b{font-size:18px;}}
 
 /* ---------- Chat ---------- */
 .chat-shell{display:grid;grid-template-columns:230px 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;height:min(580px,80vh);box-shadow:var(--shadow);}
@@ -720,6 +800,7 @@ button,a{-webkit-tap-highlight-color:transparent;}
       <button class="tab-btn role-citizen" data-tab="care" style="display:none;"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="tab-lb">Chăm sóc sức khỏe</span><span class="tab-lb-s">Chăm sóc</span></button>
       <button class="tab-btn role-citizen" data-tab="chat" style="display:none;"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.5 3h.1a8.4 8.4 0 0 1 8.4 8.4z"/></svg><span class="tab-lb">Trợ lý sức khỏe</span><span class="tab-lb-s">Trợ lý</span></button>
       <button class="tab-btn role-medical" data-tab="medical" style="display:none;"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span class="tab-lb">Nhân viên y tế</span><span class="tab-lb-s">Y tế</span></button>
+      <button class="tab-btn role-director role-leader" data-tab="leader" style="display:none;"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="tab-lb">Điều hành</span><span class="tab-lb-s">Điều hành</span></button>
       <button class="tab-btn role-director" data-tab="director" style="display:none;"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 21v-5h4v5"/><path d="M12 8v4M10 10h4"/></svg><span class="tab-lb">Giám đốc CSYT</span><span class="tab-lb-s">Giám đốc</span></button>
       <button class="tab-btn nav-login" onclick="openAuthModal('login')"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="tab-lb">Đăng nhập</span><span class="tab-lb-s">Đăng nhập</span></button>
       <button class="tab-btn role-admin" data-tab="admin" style="display:none;"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="tab-lb">Quản trị</span><span class="tab-lb-s">Quản trị</span></button>
@@ -763,8 +844,9 @@ button,a{-webkit-tap-highlight-color:transparent;}
         <option value="citizen">Người dân</option>
         <option value="medical">Nhân viên y tế</option>
         <option value="director">Giám đốc cơ sở y tế</option>
+        <option value="leader">Lãnh đạo địa phương</option>
       </select>
-      <div id="reg-medical-note" class="tip-box" style="display:none;">Tài khoản nhân viên y tế / giám đốc cơ sở y tế cần được quản trị viên duyệt trước khi đăng nhập được.</div>
+      <div id="reg-medical-note" class="tip-box" style="display:none;">Tài khoản nhân viên y tế, giám đốc cơ sở y tế và lãnh đạo địa phương cần được quản trị viên duyệt trước khi đăng nhập được.</div>
       <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px;" type="submit">Đăng ký</button>
     </form>
   </div>
@@ -799,7 +881,7 @@ button,a{-webkit-tap-highlight-color:transparent;}
           <circle cx="4" cy="40" r="3"/><circle cx="22" cy="40" r="3"/><circle cx="40" cy="40" r="3"/>
         </g></svg></div>
         <div class="hero-blob hero-blob-img">
-          <img id="hero-circle-img" src="con-dao-1.jpg" alt="Cung đường ven biển Côn Đảo">
+          <img id="hero-circle-img" src="cd-06.jpg" alt="Bãi biển có chữ Côn Đảo">
         </div>
         <div class="float-card f1"><svg viewBox="0 0 24 24" fill="none" stroke="#FF6B4A" stroke-width="2.2"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"/></svg><div>Nhịp tim<small>76 bpm — ổn định</small></div></div>
         <div class="float-card f2"><svg viewBox="0 0 24 24" fill="none" stroke="#17B26A" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg><div>Đã kết nối<small>Trạm Y tế Côn Đảo</small></div></div>
@@ -808,6 +890,14 @@ button,a{-webkit-tap-highlight-color:transparent;}
     <span class="hero-credit">📍 Côn Đảo</span>
   </div>
   <svg class="tide" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0,24 C300,46 900,0 1200,24 L1200,0 L0,0 Z" fill="#F2F8FF"></path><path d="M0,30 C300,52 900,6 1200,30 L1200,46 L0,46 Z" fill="#fff"></path></svg>
+
+  <!-- CẢNH BÁO DỊCH BỆNH (hiện khi lãnh đạo đã đăng) -->
+  <div class="alerts-home" id="alerts-home" style="display:none;">
+    <div class="wrap">
+      <h2>⚠️ Cảnh báo dịch bệnh</h2>
+      <div class="alert-list" id="alerts-home-list"></div>
+    </div>
+  </div>
 
   <!-- ABOUT -->
   <div class="about">
@@ -858,11 +948,11 @@ button,a{-webkit-tap-highlight-color:transparent;}
         <p>Cuộc sống giữa biển khơi thật bình yên, nhưng đường đến bệnh viện tuyến trên lại rất xa. Hải Đăng Sức Khỏe ra đời để mỗi người dân trên đảo đều được chăm sóc kịp thời.</p>
       </div>
       <div class="condao-grid">
-        <figure><img src="con-dao-2.jpg" alt="Bờ kè ven biển Côn Đảo" loading="lazy"><figcaption>Bờ kè ven biển</figcaption></figure>
-        <figure><img src="con-dao-3.jpg" alt="Núi và biển Côn Đảo" loading="lazy"><figcaption>Núi và biển</figcaption></figure>
-        <figure><img src="con-dao-4.jpg" alt="Bãi biển Côn Đảo" loading="lazy"><figcaption>Biển xanh Côn Đảo</figcaption></figure>
-        <figure><img src="con-dao-5.jpg" alt="Chợ Côn Đảo" loading="lazy"><figcaption>Chợ Côn Đảo</figcaption></figure>
-        <figure><img src="con-dao-6.jpg" alt="Hàng cây ven biển Côn Đảo" loading="lazy"><figcaption>Hàng cây ven biển</figcaption></figure>
+        <figure><img src="cd-10.jpg" alt="Hoàng hôn trên biển Côn Đảo" loading="lazy"><figcaption>Hoàng hôn trên biển</figcaption></figure>
+        <figure><img src="cd-16.jpg" alt="Biển xanh Côn Đảo" loading="lazy"><figcaption>Biển xanh Côn Đảo</figcaption></figure>
+        <figure><img src="cd-12.jpg" alt="Cung đường ven biển Côn Đảo" loading="lazy"><figcaption>Cung đường ven biển</figcaption></figure>
+        <figure><img src="cd-14.jpg" alt="Bến tàu Côn Đảo lúc chiều" loading="lazy"><figcaption>Bến tàu lúc chiều</figcaption></figure>
+        <figure><img src="cd-15.jpg" alt="Lá cờ Tổ quốc nơi biển đảo" loading="lazy"><figcaption>Lá cờ Tổ quốc nơi biển đảo</figcaption></figure>
       </div>
       <div class="swipe-hint" style="display:none;font-size:12px;color:var(--ink-soft);text-align:center;margin-top:6px;">← Vuốt để xem thêm ảnh →</div>
       <div class="condao-facts">
@@ -1402,6 +1492,91 @@ button,a{-webkit-tap-highlight-color:transparent;}
   </div>
 </div>
 
+<!-- ĐIỀU HÀNH: giám đốc CSYT và lãnh đạo địa phương -->
+<div id="panel-leader" class="panel">
+  <div class="panel-hero"><h2>Điều Hành Sức Khỏe Cộng Đồng</h2><p>Theo dõi tình hình sức khỏe toàn đảo, nắm tin dịch bệnh mới nhất và cảnh báo người dân phòng tránh trước khi bệnh du nhập vào Côn Đảo.</p></div>
+  <div class="wrap panel-body">
+    <p class="ld-note">🔒 Số liệu được tổng hợp từ hồ sơ sức khỏe của người dân, chỉ hiển thị số đếm, không hiển thị tên hay thông tin cá nhân. <span id="ld-updated"></span> <button class="small-btn" style="margin-left:6px;" onclick="loadLeaderPanel()">↻ Làm mới</button></p>
+
+    <div class="ld-kpi">
+      <div class="kpi-card"><b id="ld-k-profiles">—</b><span>Hồ sơ sức khỏe</span><small id="ld-k-vitals"></small></div>
+      <div class="kpi-card accent"><b id="ld-k-abnormal">—</b><span>Người có chỉ số bất thường</span><small>ở lần đo gần nhất</small></div>
+      <div class="kpi-card"><b id="ld-k-elderly">—</b><span>Người cao tuổi có bệnh mạn tính</span><small>cần theo dõi định kỳ</small></div>
+      <div class="kpi-card"><b id="ld-k-sos">—</b><span>Ca SOS trong 30 ngày</span><small id="ld-k-sosopen"></small></div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h3>💡 Đề xuất hướng giải quyết</h3>
+      <div class="sugg" id="ld-suggestions"><div class="ld-empty">Đang tải...</div></div>
+    </div>
+
+    <div class="ld-grid">
+      <div class="card">
+        <h3>Bệnh đang gặp trong cộng đồng</h3>
+        <p class="ld-note" style="margin:-8px 0 12px;">Số người có bệnh trong hồ sơ. (+n mới) là số ca mới trong 30 ngày qua, lấy từ ghi chú khám và yêu cầu của người dân.</p>
+        <div id="ld-conditions"><div class="ld-empty">Đang tải...</div></div>
+      </div>
+      <div class="card">
+        <h3>Chỉ số bất thường ở lần đo gần nhất</h3>
+        <div class="mini-stats" id="ld-abnormal"></div>
+        <h3 style="margin-top:20px;">Nhóm tuổi</h3>
+        <div id="ld-ages"></div>
+        <h3 style="margin-top:20px;">Mức hành vi chăm sóc sức khỏe chủ động</h3>
+        <div id="ld-behavior"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h3>Diễn biến 8 tuần gần đây</h3>
+      <div class="ld-grid" style="margin:0;">
+        <div><p class="trend-title">Ca bệnh mới ghi nhận khi khám</p><div class="vbars" id="ld-trend-cases"></div><div class="vlabels" id="ld-trend-cases-x"></div></div>
+        <div><p class="trend-title">Lần đo có chỉ số bất thường</p><div class="vbars" id="ld-trend-vitals"></div><div class="vlabels" id="ld-trend-vitals-x"></div></div>
+      </div>
+    </div>
+
+    <div class="ld-grid">
+      <div class="card">
+        <h3>📰 Tin dịch bệnh mới nhất</h3>
+        <p class="ld-note" style="margin:-8px 0 8px;">Tự động lấy từ Báo Sức khỏe &amp; Đời sống (Bộ Y tế), VnExpress, Tuổi Trẻ. Tin nhắc tới TP.HCM, Bà Rịa – Vũng Tàu, Côn Đảo được đưa lên đầu.</p>
+        <div id="ld-news"><div class="ld-empty">Đang tải tin...</div></div>
+      </div>
+      <div class="card" id="ld-alert-form-card">
+        <h3>📢 Đăng cảnh báo cho người dân</h3>
+        <p class="ld-note" style="margin:-8px 0 12px;">Cảnh báo hiện ngay trên trang chủ cho mọi người dân.</p>
+        <label>Tiêu đề</label>
+        <input id="ld-a-title" placeholder="VD: Sốt xuất huyết tăng mạnh ở TP.HCM">
+        <div class="grid-2" style="gap:12px;">
+          <div><label>Bệnh</label><input id="ld-a-disease" placeholder="VD: Sốt xuất huyết"></div>
+          <div><label>Mức cảnh báo</label>
+            <select id="ld-a-level">
+              <option value="theo_doi">Theo dõi: dịch ở đất liền</option>
+              <option value="canh_bao">Cảnh báo: nguy cơ lan ra đảo</option>
+              <option value="khan_cap">Khẩn cấp: đã có ca tại Côn Đảo</option>
+            </select></div>
+        </div>
+        <label>Nơi đang có dịch</label>
+        <input id="ld-a-area" placeholder="VD: TP.HCM, Đà Nẵng">
+        <label>Tình hình</label>
+        <textarea id="ld-a-content" rows="2" placeholder="Tóm tắt ngắn gọn tình hình dịch"></textarea>
+        <label>Người dân cần làm gì để phòng tránh</label>
+        <textarea id="ld-a-prevention" rows="3" placeholder="VD: Diệt lăng quăng, ngủ màn, đi khám ngay khi sốt cao liên tục 2 ngày"></textarea>
+        <div class="grid-2" style="gap:12px;">
+          <div><label>Nguồn tin</label><input id="ld-a-source" placeholder="VD: Báo Tuổi Trẻ"></div>
+          <div><label>Hết hiệu lực (không bắt buộc)</label><input id="ld-a-expires" type="date"></div>
+        </div>
+        <input id="ld-a-url" type="hidden">
+        <button class="btn btn-primary" onclick="submitDiseaseAlert()">Đăng cảnh báo</button>
+        <div id="ld-a-status" class="status-tag" style="display:none;margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Cảnh báo đã đăng</h3>
+      <div id="ld-alerts-admin"><div class="ld-empty">Đang tải...</div></div>
+    </div>
+  </div>
+</div>
+
 <div class="foot">
   <span class="m-contact">📞 <a href="tel:02543830250">0254 383 0250</a> · ✉️ tramyte@condao.gov.vn<br>Trung tâm Y tế Đặc khu Côn Đảo, TPHCM</span>
   Đề tài minh họa — Ứng dụng AI hỗ trợ cảnh báo sức khỏe &amp; kết nối y tế từ xa cho cộng đồng dân cư Côn Đảo<br>
@@ -1532,7 +1707,7 @@ function setAuthMode(mode){
   document.getElementById('auth-error').style.display='none';
 }
 document.getElementById('reg-role').addEventListener('change', e=>{
-  document.getElementById('reg-medical-note').style.display = (e.target.value==='medical'||e.target.value==='director') ? 'block':'none';
+  document.getElementById('reg-medical-note').style.display = (e.target.value==='medical'||e.target.value==='director'||e.target.value==='leader') ? 'block':'none';
 });
 function showAuthError(msg){
   const el = document.getElementById('auth-error');
@@ -1585,7 +1760,7 @@ function logout(){
   switchTab('home');
 }
 
-const ROLE_LABEL = { admin:'Quản trị viên', citizen:'Người dân', medical:'Nhân viên y tế', director:'Giám đốc cơ sở y tế' };
+const ROLE_LABEL = { admin:'Quản trị viên', citizen:'Người dân', medical:'Nhân viên y tế', director:'Giám đốc cơ sở y tế', leader:'Lãnh đạo địa phương' };
 
 function renderAuthUI(){
   const loggedIn = !!currentUser;
@@ -1596,14 +1771,15 @@ function renderAuthUI(){
     document.getElementById('auth-user-name').textContent = currentUser.name;
     document.getElementById('auth-user-role').textContent = ROLE_LABEL[currentUser.role] || currentUser.role;
   }
-  ['citizen','medical','admin','director'].forEach(role=>{
-    document.querySelectorAll('.role-'+role).forEach(btn=>{
-      btn.style.display = (loggedIn && currentUser.role===role) ? 'inline-block' : 'none';
-    });
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    const roles = [...btn.classList].filter(c=>c.startsWith('role-')).map(c=>c.slice(5));
+    if(!roles.length) return;
+    btn.style.display = (loggedIn && roles.includes(currentUser.role)) ? 'inline-block' : 'none';
   });
   if(loggedIn && currentUser.role==='admin') loadAdminPanel();
   if(loggedIn && currentUser.role==='medical') { loadMedicalPanel(); loadMedicalKpi(); }
   if(loggedIn && currentUser.role==='director') loadDirectorPanel();
+  if(loggedIn && (currentUser.role==='director'||currentUser.role==='leader')) loadLeaderPanel();
   if(loggedIn && currentUser.role==='citizen') loadFamily();
   document.getElementById('sos-fab').style.display = (loggedIn && currentUser.role==='citizen') ? 'flex' : 'none';
   if(loggedIn && currentUser.role==='citizen') checkMySosStatus();
@@ -1626,10 +1802,10 @@ async function restoreSession(){
 document.addEventListener('DOMContentLoaded', restoreSession);
 
 // ---------- Tabs ----------
-const PROTECTED_TABS = { profile:'citizen', care:'citizen', chat:'citizen', medical:'medical', admin:'admin', director:'director' };
+const PROTECTED_TABS = { profile:'citizen', care:'citizen', chat:'citizen', medical:'medical', admin:'admin', director:'director', leader:['director','leader'] };
 function switchTab(name){
   const requiredRole = PROTECTED_TABS[name];
-  if(requiredRole && (!currentUser || currentUser.role!==requiredRole)){
+  if(requiredRole && (!currentUser || ![].concat(requiredRole).includes(currentUser.role))){
     openAuthModal('login');
     return;
   }
@@ -2277,6 +2453,162 @@ async function sendConnectRequest(){
   }
 }
 
+
+// ---------- Cảnh báo dịch bệnh (công khai) ----------
+const ALERT_LEVEL_LABEL = { theo_doi:'🟡 Theo dõi', canh_bao:'🟠 Cảnh báo', khan_cap:'🔴 Khẩn cấp' };
+function escHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(d){ if(!d) return ''; const x=new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('vi-VN'); }
+function safeUrl(u){ return /^https?:\/\//i.test(u||'') ? u : ''; }
+
+async function loadPublicAlerts(){
+  try{
+    const { alerts } = await apiFetch('/api/disease-alerts');
+    const box = document.getElementById('alerts-home');
+    if(!alerts || !alerts.length){ box.style.display='none'; return; }
+    document.getElementById('alerts-home-list').innerHTML = alerts.map(a=>`
+      <div class="alert-card ${a.level}">
+        <div class="a-top"><span class="lvl ${a.level}">${ALERT_LEVEL_LABEL[a.level]||''}</span><b>${escHtml(a.title)}</b></div>
+        ${a.area?`<p>📍 <b style="font-size:13px;">Nơi có dịch:</b> ${escHtml(a.area)}</p>`:''}
+        ${a.content?`<p>${escHtml(a.content)}</p>`:''}
+        ${a.prevention?`<p class="a-prev">🛡️ <b style="font-size:13px;">Phòng tránh:</b> ${escHtml(a.prevention)}</p>`:''}
+        <div class="a-meta">Đăng ngày ${fmtDate(a.createdAt)}${a.sourceName?` · Nguồn: ${safeUrl(a.sourceUrl)?`<a href="${escHtml(a.sourceUrl)}" target="_blank" rel="noopener">${escHtml(a.sourceName)}</a>`:escHtml(a.sourceName)}`:''}</div>
+      </div>`).join('');
+    box.style.display='block';
+  }catch(e){ /* máy chủ chưa có tính năng này: giữ ẩn */ }
+}
+loadPublicAlerts();
+
+// ---------- Bảng điều hành (giám đốc CSYT, lãnh đạo địa phương) ----------
+const SUGG_META = { high:['🔴','Ưu tiên cao'], medium:['🟠','Nên làm'], info:['🔵','Lưu ý'] };
+
+function hbarList(rows, max){
+  const m = Math.max(1, max ?? Math.max(...rows.map(r=>r.value)));
+  return rows.map(r=>`
+    <div class="hbar" title="${escHtml(r.label)}: ${r.value}${r.extra?` (${r.extraTitle})`:''}">
+      <span class="lb">${escHtml(r.label)}</span>
+      <span class="track"><span class="fill" style="width:${(r.value/m*100).toFixed(1)}%"></span></span>
+      <span class="val">${r.value}${r.extra?` <small>(+${r.extra} mới)</small>`:''}</span>
+    </div>`).join('');
+}
+function vbarChart(id, weekly, field, unit){
+  const max = Math.max(1, ...weekly.map(w=>w[field]));
+  document.getElementById(id).innerHTML = weekly.map(w=>{
+    const d=new Date(w.weekEnd); const lb=`tuần đến ${d.getDate()}/${d.getMonth()+1}`;
+    return `<div class="col" tabindex="0" aria-label="${lb}: ${w[field]} ${unit}"><span class="tip">${lb}: <b>${w[field]}</b> ${unit}</span><div class="bar" style="height:${(w[field]/max*100).toFixed(1)}%"></div></div>`;
+  }).join('');
+  document.getElementById(id+'-x').innerHTML = weekly.map(w=>{ const d=new Date(w.weekEnd); return `<span>${d.getDate()}/${d.getMonth()+1}</span>`; }).join('');
+}
+
+async function loadLeaderPanel(){
+  loadLeaderOverview();
+  loadLeaderNews();
+  loadLeaderAlerts();
+}
+
+async function loadLeaderOverview(){
+  try{
+    const o = await apiFetch('/api/leader/overview');
+    const t = o.totals;
+    document.getElementById('ld-updated').textContent = 'Cập nhật lúc ' + new Date(o.generatedAt).toLocaleString('vi-VN') + '.';
+    document.getElementById('ld-k-profiles').textContent = t.profiles;
+    document.getElementById('ld-k-vitals').textContent = `${t.membersWithVitals} hồ sơ có chỉ số đo`;
+    document.getElementById('ld-k-abnormal').textContent = t.membersAbnormal;
+    document.getElementById('ld-k-elderly').textContent = t.elderlyWithChronic;
+    document.getElementById('ld-k-sos').textContent = t.sos30;
+    document.getElementById('ld-k-sosopen').textContent = t.sosOpen ? `${t.sosOpen} ca chưa xử lý xong` : 'không có ca đang chờ';
+
+    document.getElementById('ld-suggestions').innerHTML = o.suggestions.map(s=>{
+      const [ic,lb]=SUGG_META[s.level]||SUGG_META.info;
+      return `<div class="sugg-item"><span class="ic">${ic}</span><div><b>${escHtml(s.title)}<span class="sugg-tag ${s.level}">${lb}</span></b><span>${escHtml(s.detail)}</span></div></div>`;
+    }).join('');
+
+    const conds = o.conditions.filter(c=>c.total||c.recent30);
+    document.getElementById('ld-conditions').innerHTML = conds.length
+      ? hbarList(conds.map(c=>({label:c.label, value:c.total, extra:c.recent30, extraTitle:`${c.recent30} ca mới trong 30 ngày`})))
+      : '<div class="ld-empty">Chưa ghi nhận bệnh nào trong hồ sơ.</div>';
+
+    const a=o.abnormal;
+    document.getElementById('ld-abnormal').innerHTML = `
+      <div class="mini-stat"><b>${a.huyet_ap_cao}</b><span>Huyết áp cao</span></div>
+      <div class="mini-stat"><b>${a.duong_huyet_bat_thuong}</b><span>Đường huyết bất thường</span></div>
+      <div class="mini-stat"><b>${a.nhip_tim_bat_thuong}</b><span>Nhịp tim bất thường</span></div>`;
+    document.getElementById('ld-ages').innerHTML = hbarList(o.ageGroups.map(g=>({label:g.label, value:g.count})));
+    const lv=o.behavior.levels;
+    document.getElementById('ld-behavior').innerHTML = o.behavior.assessed
+      ? hbarList(['Thấp','Trung bình thấp','Trung bình cao','Cao'].map(k=>({label:k, value:lv[k]||0})))
+      : '<div class="ld-empty">Chưa có người dân nào làm bộ câu hỏi đánh giá hành vi.</div>';
+
+    vbarChart('ld-trend-cases', o.weekly, 'newCases', 'ca');
+    vbarChart('ld-trend-vitals', o.weekly, 'abnormalReadings', 'lần');
+  }catch(err){
+    document.getElementById('ld-suggestions').innerHTML = `<div class="ld-empty">⚠ Chưa tải được số liệu: ${escHtml(err.message)}</div>`;
+  }
+}
+
+let leaderNews = [];
+async function loadLeaderNews(){
+  const box=document.getElementById('ld-news');
+  try{
+    const data = await apiFetch('/api/leader/news');
+    leaderNews = data.items || [];
+    box.innerHTML = leaderNews.length ? leaderNews.map((n,i)=>`
+      <div class="news-item">
+        <a href="${escHtml(safeUrl(n.link))}" target="_blank" rel="noopener">${escHtml(n.title)}</a>${n.nearConDao?'<span class="near">Gần Côn Đảo</span>':''}
+        <div class="n-meta">${escHtml(n.source)}${n.publishedAt?' · '+new Date(n.publishedAt).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</div>
+        <button class="btn btn-outline" onclick="prefillAlertFromNews(${i})">📢 Đăng thành cảnh báo</button>
+      </div>`).join('') : '<div class="ld-empty">Hiện chưa có tin dịch bệnh mới trên các báo.</div>';
+    if(data.failedSources && data.failedSources.length) box.insertAdjacentHTML('beforeend', `<div class="ld-empty">Chưa lấy được tin từ: ${escHtml(data.failedSources.join(', '))}.</div>`);
+  }catch(err){
+    box.innerHTML = `<div class="ld-empty">⚠ Chưa lấy được tin: ${escHtml(err.message)}</div>`;
+  }
+}
+
+function prefillAlertFromNews(i){
+  const n = leaderNews[i]; if(!n) return;
+  document.getElementById('ld-a-title').value = n.title;
+  document.getElementById('ld-a-content').value = n.summary || '';
+  document.getElementById('ld-a-source').value = n.source;
+  document.getElementById('ld-a-url').value = n.link;
+  document.getElementById('ld-a-level').value = n.nearConDao ? 'canh_bao' : 'theo_doi';
+  document.getElementById('ld-alert-form-card').scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('ld-a-prevention').focus({preventScroll:true});
+}
+
+async function submitDiseaseAlert(){
+  const tag=document.getElementById('ld-a-status');
+  const v=id=>document.getElementById(id).value.trim();
+  const body={ title:v('ld-a-title'), disease:v('ld-a-disease'), level:v('ld-a-level'), area:v('ld-a-area'),
+    content:v('ld-a-content'), prevention:v('ld-a-prevention'), sourceName:v('ld-a-source'), sourceUrl:v('ld-a-url'),
+    expiresAt: v('ld-a-expires') || null };
+  tag.style.display='inline-flex';
+  if(!body.title){ tag.textContent='⚠ Vui lòng nhập tiêu đề cảnh báo.'; return; }
+  if(!body.prevention){ tag.textContent='⚠ Vui lòng ghi cách phòng tránh để người dân biết cần làm gì.'; return; }
+  try{
+    await apiFetch('/api/disease-alerts', { method:'POST', body: JSON.stringify(body) });
+    tag.textContent='✓ Đã đăng. Người dân sẽ thấy cảnh báo trên trang chủ.';
+    ['ld-a-title','ld-a-disease','ld-a-area','ld-a-content','ld-a-prevention','ld-a-source','ld-a-url','ld-a-expires'].forEach(id=>document.getElementById(id).value='');
+    loadLeaderAlerts(); loadPublicAlerts();
+  }catch(err){ tag.textContent='⚠ Chưa đăng được: '+err.message; }
+}
+
+async function loadLeaderAlerts(){
+  const box=document.getElementById('ld-alerts-admin');
+  try{
+    const { alerts } = await apiFetch('/api/disease-alerts/all');
+    box.innerHTML = alerts.length ? alerts.map(a=>`
+      <div class="alert-admin-row">
+        <div class="t"><span class="lvl ${a.level}">${ALERT_LEVEL_LABEL[a.level]||''}</span> <b>${escHtml(a.title)}</b>
+          <small>${fmtDate(a.createdAt)} · ${escHtml(a.createdByName)}${a.expiresAt?` · hết hạn ${fmtDate(a.expiresAt)}`:''} · ${a.active?'Đang hiển thị':'Đã gỡ'}</small></div>
+        <button class="small-btn ${a.active?'':'approve'}" onclick="toggleDiseaseAlert('${a.id}', ${!a.active})">${a.active?'Gỡ xuống':'Đăng lại'}</button>
+      </div>`).join('') : '<div class="ld-empty">Chưa đăng cảnh báo nào.</div>';
+  }catch(err){ box.innerHTML = `<div class="ld-empty">⚠ ${escHtml(err.message)}</div>`; }
+}
+
+async function toggleDiseaseAlert(id, active){
+  try{ await apiFetch('/api/disease-alerts/'+id, { method:'PATCH', body: JSON.stringify({active}) }); loadLeaderAlerts(); loadPublicAlerts(); }
+  catch(err){ alert('Không cập nhật được: '+err.message); }
+}
+
 // ---------- Admin panel ----------
 async function loadAdminPanel(){
   try{
@@ -2291,6 +2623,7 @@ async function loadAdminPanel(){
             <option value="citizen" ${u.role==='citizen'?'selected':''}>Người dân</option>
             <option value="medical" ${u.role==='medical'?'selected':''}>Nhân viên y tế</option>
             <option value="director" ${u.role==='director'?'selected':''}>Giám đốc cơ sở y tế</option>
+            <option value="leader" ${u.role==='leader'?'selected':''}>Lãnh đạo địa phương</option>
             <option value="admin" ${u.role==='admin'?'selected':''}>Quản trị viên</option>
           </select>
         </td>

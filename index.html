@@ -473,6 +473,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 @media(max-width:900px){.ld-kpi{grid-template-columns:1fr 1fr;}.ld-grid{grid-template-columns:1fr;}}
 @media(max-width:600px){.hbar{grid-template-columns:92px 1fr 84px;font-size:12px;}.mini-stats{grid-template-columns:1fr 1fr 1fr;}.mini-stat b{font-size:18px;}}
 
+/* Thẻ SOS nhấp nháy khi còi đang kêu */
+#sos-card.sos-ringing{animation:sosCardPulse 1s ease-in-out infinite;}
+@keyframes sosCardPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,52,43,.45);}50%{box-shadow:0 0 0 10px rgba(224,52,43,0);}}
+
 /* ---------- Chat ---------- */
 .chat-shell{display:grid;grid-template-columns:230px 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;height:min(580px,80vh);box-shadow:var(--shadow);}
 @media(max-width:760px){.chat-shell{grid-template-columns:1fr;height:min(560px,72vh);}}
@@ -1379,6 +1383,11 @@ button,a{-webkit-tap-highlight-color:transparent;}
 <div id="panel-admin" class="panel">
   <div class="panel-hero"><h2>Quản Trị Hệ Thống</h2><p>Duyệt tài khoản, phân quyền, khóa/mở tài khoản người dùng.</p></div>
   <div class="wrap panel-body">
+    <div class="card" id="security-card" style="margin-bottom:22px;">
+      <h3>🔒 Bảo mật dữ liệu</h3>
+      <div id="security-status" style="font-size:14px;line-height:1.6;">Đang kiểm tra...</div>
+      <button id="encrypt-old-btn" class="btn btn-primary" style="margin-top:12px;display:none;" onclick="encryptExistingData()">Mã hóa dữ liệu cũ</button>
+    </div>
     <div class="card">
       <h3>Danh sách tài khoản</h3>
       <table class="data-table" id="admin-users-table">
@@ -1409,10 +1418,13 @@ button,a{-webkit-tap-highlight-color:transparent;}
       <div class="kpi-card accent"><b id="kpi-medreq">—</b><span>Yêu cầu cấp thuốc đã gửi</span></div>
     </div>
 
-    <div class="card" style="border:2px solid #E0342B;margin-bottom:22px;">
+    <div class="card" id="sos-card" style="border:2px solid #E0342B;margin-bottom:22px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <h3 style="color:#E0342B;margin:0;">🚨 Báo động SOS khẩn cấp</h3>
-        <button id="sos-sound-toggle" class="btn btn-outline" style="padding:6px 12px;font-size:13px;" onclick="enableSosSound()">🔔 Bật âm thanh cảnh báo</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="sos-mute-btn" class="btn btn-outline" style="padding:6px 12px;font-size:13px;display:none;border-color:#E0342B;color:#E0342B;" onclick="muteSosSiren()">🔕 Tắt chuông</button>
+          <button id="sos-sound-toggle" class="btn btn-outline" style="padding:6px 12px;font-size:13px;" onclick="enableSosSound()">🔔 Bật âm thanh cảnh báo</button>
+        </div>
       </div>
       <div id="sos-alerts-panel" style="margin-top:12px;"><p style="color:#9AAAA6;font-size:13px;">Đang tải...</p></div>
     </div>
@@ -2609,8 +2621,39 @@ async function toggleDiseaseAlert(id, active){
   catch(err){ alert('Không cập nhật được: '+err.message); }
 }
 
+// ---------- Bảo mật dữ liệu (quản trị) ----------
+function renderSecurity(d){
+  const el = document.getElementById('security-status');
+  const btn = document.getElementById('encrypt-old-btn');
+  const p = d.plainRecords || {};
+  const left = (p.users||0) + (p.familyMembers||0) + (p.sosAlerts||0) + (p.requests||0);
+  if(!d.encryptionEnabled){
+    el.innerHTML = '⚠️ <b>Chưa bật mã hóa.</b> Thông tin cá nhân đang lưu dạng chữ thường. Cần thêm khóa <code>DATA_ENCRYPTION_KEY</code> trong mục Environment của máy chủ trên Render.';
+    btn.style.display = 'none';
+    return;
+  }
+  el.innerHTML = '✅ <b>Đang mã hóa</b> họ tên, tiền sử bệnh, kết quả khám, thuốc, chỉ số sức khỏe, số điện thoại SOS và nội dung yêu cầu (AES-256). Mật khẩu được băm một chiều (bcrypt).<br>'
+    + (left ? `Còn <b>${left}</b> bản ghi cũ chưa mã hóa (tài khoản: ${p.users||0}, hồ sơ: ${p.familyMembers||0}, SOS: ${p.sosAlerts||0}, yêu cầu: ${p.requests||0}).`
+            : 'Toàn bộ dữ liệu cũ đã được mã hóa.');
+  btn.style.display = left ? 'inline-flex' : 'none';
+}
+async function loadSecurityStatus(){
+  try{ renderSecurity(await apiFetch('/api/admin/security')); }
+  catch(err){ document.getElementById('security-status').textContent = 'Máy chủ chưa hỗ trợ kiểm tra bảo mật (' + err.message + ').'; }
+}
+async function encryptExistingData(){
+  const btn = document.getElementById('encrypt-old-btn');
+  btn.disabled = true; btn.textContent = 'Đang mã hóa...';
+  try{
+    const d = await apiFetch('/api/admin/encrypt-existing', { method:'POST' });
+    renderSecurity({ encryptionEnabled:true, plainRecords:d.plainRecords });
+  }catch(err){ alert('Chưa mã hóa được: ' + err.message); }
+  btn.disabled = false; btn.textContent = 'Mã hóa dữ liệu cũ';
+}
+
 // ---------- Admin panel ----------
 async function loadAdminPanel(){
+  loadSecurityStatus();
   try{
     const { users } = await apiFetch('/api/admin/users');
     const body = document.getElementById('admin-users-body');
@@ -2858,20 +2901,54 @@ function enableSosSound(){
   }catch(err){ console.error('Không bật được âm thanh:', err); }
 }
 
-function playSosBeep(){
+// Còi báo động 2 tông (cao - thấp) kéo dài ~6 giây. Khi còn ca SOS chưa ai xác nhận, còi kêu lặp lại
+// sau mỗi lần cập nhật (5 giây) cho tới khi nhân viên bấm "Đã gọi xác nhận" hoặc "Tắt chuông".
+const SOS_SIREN_SECONDS = 6;
+let sosSirenUntil = 0;
+let sosMutedIds = new Set();
+function playSosSiren(seconds = SOS_SIREN_SECONDS){
   if(!sosAudioCtx) return;
-  const times = [0, 0.35, 0.7]; // 3 tiếng "tút" liên tiếp
-  times.forEach(t=>{
+  if(sosAudioCtx.state === 'suspended') sosAudioCtx.resume();
+  const t0 = sosAudioCtx.currentTime;
+  // Còi đang kêu còn hơn 1,5 giây thì thôi; sắp hết thì nối tiếp ngay sau đó (không chồng tiếng, không dồn tích).
+  if(sosSirenUntil - t0 > 1.5) return;
+  const now = Math.max(t0, sosSirenUntil);
+  sosSirenUntil = now + seconds;
+  const step = 0.5; // mỗi tông 0,5 giây
+  for(let t = 0; t < seconds; t += step){
     const osc = sosAudioCtx.createOscillator();
     const gain = sosAudioCtx.createGain();
     osc.type = 'square';
-    osc.frequency.value = 880;
-    gain.gain.setValueAtTime(0.25, sosAudioCtx.currentTime + t);
-    gain.gain.exponentialRampToValueAtTime(0.001, sosAudioCtx.currentTime + t + 0.25);
+    osc.frequency.value = (Math.round(t/step) % 2 === 0) ? 960 : 720;
+    gain.gain.setValueAtTime(0.0001, now + t);
+    gain.gain.exponentialRampToValueAtTime(0.22, now + t + 0.03);
+    gain.gain.setValueAtTime(0.22, now + t + step - 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + t + step - 0.01);
     osc.connect(gain); gain.connect(sosAudioCtx.destination);
-    osc.start(sosAudioCtx.currentTime + t);
-    osc.stop(sosAudioCtx.currentTime + t + 0.3);
-  });
+    osc.start(now + t);
+    osc.stop(now + t + step);
+  }
+}
+// Giữ tên cũ: nút "Bật âm thanh" phát thử 1 đoạn ngắn
+function playSosBeep(){ playSosSiren(1.5); }
+// Dừng còi ngay (các tiếng đã lên lịch bị hủy theo AudioContext cũ)
+function stopSosSiren(){
+  if(sosAudioCtx && sosSirenUntil > sosAudioCtx.currentTime){
+    sosAudioCtx.close();
+    sosAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  sosSirenUntil = 0;
+}
+function muteSosSiren(){
+  sosKnownActiveIds.forEach(id => sosMutedIds.add(id));
+  stopSosSiren();
+  updateSosRingingUI(false);
+}
+function updateSosRingingUI(ringing){
+  const btn = document.getElementById('sos-mute-btn');
+  if(btn) btn.style.display = ringing ? 'inline-flex' : 'none';
+  const card = document.getElementById('sos-card');
+  if(card) card.classList.toggle('sos-ringing', ringing);
 }
 
 // -- Phía nhân viên y tế / admin: xem & xác nhận các báo động SOS --
@@ -2893,11 +2970,14 @@ async function loadSosAlertsForStaff(){
     const { alerts } = await apiFetch('/api/sos');
     const active = alerts.filter(a=>a.status!=='resolved');
 
-    // Phát hiện báo động 'active' mới xuất hiện kể từ lần poll trước → kêu chuông
+    // Còn ca 'active' (chưa ai gọi xác nhận) và chưa bị tắt chuông → còi kêu lặp lại
     const currentActiveIds = new Set(active.filter(a=>a.status==='active').map(a=>a.id));
-    const newOnes = [...currentActiveIds].filter(id => !sosKnownActiveIds.has(id));
-    if(newOnes.length && sosSoundEnabled) playSosBeep();
     sosKnownActiveIds = currentActiveIds;
+    sosMutedIds.forEach(id => { if(!currentActiveIds.has(id)) sosMutedIds.delete(id); });
+    const ringing = [...currentActiveIds].some(id => !sosMutedIds.has(id));
+    if(ringing && sosSoundEnabled) playSosSiren();
+    else stopSosSiren();
+    updateSosRingingUI(ringing && sosSoundEnabled);
 
     if(!active.length){
       el.innerHTML = '<p style="color:#9AAAA6;font-size:13px;">Không có báo động SOS nào đang chờ xử lý.</p>';
